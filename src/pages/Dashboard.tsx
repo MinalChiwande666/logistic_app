@@ -1,24 +1,28 @@
 import React from 'react'
 import { Auth } from '../context/AuthContext'
 import DashboardLayout from '../layout/DashboardLayout';
+import StatCard from '../components/StatCard';
+import { useOrder } from '../context/OrderContext';
 
 const Dashboard = () => {
     const {logout} = Auth()!;
+    const {orders} = useOrder()!;
+
+    const totalorder = orders.length || 0;
+
+    const totalDelivered = orders.filter((o)=> o.status === 'Delivered').length || 0;
   return (
     <DashboardLayout>
-    <div className='min-h-screen bg-gray-100 p-6'>
-        <div className="flex justify-between items-center">
-            <h1 className="text-2xl font-bold">Logistics Dasboard</h1>
+       <div>
+        <h1 className="text-2xl font-bold mb-6">Dashboard</h1>
 
-            <button
-            onClick={logout}
-            className="bg-red-500 text-white px-4 py-2 rounded">Logout</button>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+          <StatCard title='Total Orders' value={totalorder}/>
+          <StatCard title='Delivered Orders' value={totalDelivered}/>
+          <StatCard title='Delivered Orders' value={totalDelivered}/>
+          <StatCard title='Delivered Orders' value={totalDelivered}/>
         </div>
-
-        <p className="mt-6 text-gray-600">
-            Welcome to Logistics Management System
-        </p>
-    </div>
+       </div>
     </DashboardLayout>
   )
 }

@@ -30,7 +30,7 @@ const AppRoutes = () => {
       }
       />
 
-          <Route path='/create-order'
+          <Route path='/orders/create-order'
       element={
         <ProtectedRoute>
           <CreateOrder/>
